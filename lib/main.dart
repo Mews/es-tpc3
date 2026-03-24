@@ -42,11 +42,13 @@ class _TodoListScreenState extends State<TodoListScreen> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
+              key: const Key('taskInput'),
               controller: _controller,
               decoration: const InputDecoration(labelText: 'Enter task name'),
             ),
           ),
           ElevatedButton(
+            key: const Key('addTaskButton'),
             onPressed: _addTask,
             child: const Text('Add Task'),
           ),
@@ -55,6 +57,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
               itemCount: _tasks.length,
               itemBuilder: (context, index) {
                 return ListTile(
+                  key: Key('task_${index}'),
                   title: Text(_tasks[index]),
                 );
               },
